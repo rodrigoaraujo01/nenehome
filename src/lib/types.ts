@@ -143,7 +143,15 @@ export interface BuyPowerupResult {
 export type CosmeticSlot = "avatar_frame" | "name_style" | "question_flair";
 export type CosmeticRarity = "comum" | "raro" | "lendario";
 
-// payload de render: moldura { ring, color?/from+to, animate? } · nome { color?/gradient? }
+// payload de render:
+//  · moldura vetorial (legado): { ring, color?/from+to, animate? }
+//  · moldura PIXEL (tier ultra): { style:"pixel", pixelPalette, pixelPattern?, pixelAnim?, pixelTheme?, res? }
+//  · nome { color?/gradient? }
+// Campos pixel são todos opcionais → molduras antigas renderizam idênticas (a
+// branch pixel só dispara com style === "pixel").
+export type PixelPattern = "stripes" | "angular" | "radial";
+export type PixelAnim = "chase" | "twinkle" | "cycle";
+
 export interface CosmeticPayload {
   ring?: "solid" | "gradient";
   color?: string;
@@ -151,6 +159,18 @@ export interface CosmeticPayload {
   to?: string;
   animate?: boolean;
   gradient?: string[];
+  // ─── Molduras pixel-art (apex tier) ───
+  style?: "pixel";
+  /** Paleta amostrada pelo padrão (por ângulo/linha/raio). */
+  pixelPalette?: string[];
+  /** Como a paleta pinta o anel. Default "angular". */
+  pixelPattern?: PixelPattern;
+  /** Efeito por célula (impossível em anel liso). */
+  pixelAnim?: PixelAnim;
+  /** Ícone-medalhão desenhado no topo do anel (chef, d20, etc.). Só em tamanhos grandes. */
+  pixelTheme?: string;
+  /** Resolução do grid (células por lado). Default 18. */
+  res?: number;
 }
 
 export interface Cosmetic {

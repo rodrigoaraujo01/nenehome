@@ -77,6 +77,54 @@ on conflict (key) do update set
   payload = excluded.payload, available_until = excluded.available_until, sort = excluded.sort;
 
 -- ─────────────────────────────────────────────
+-- Molduras PIXEL-ART — tier ULTRA (apex). Cada uma temática de uma paixão real.
+-- payload.style = "pixel"; render 100% procedural (SVG grid de <rect>), sem asset.
+--   pixelPalette  — cores amostradas pelo padrão
+--   pixelPattern  — "stripes" (por linha) | "angular" (por ângulo) | "radial" (por raio)
+--   pixelAnim     — "chase" | "twinkle" | "cycle" (efeito por-célula)
+--   pixelTheme    — ícone-medalhão no topo (só aparece em tamanhos grandes)
+-- Preços ACIMA do teto lendário anterior (250) → 500–750, apex da loja.
+-- Times (stripes) são data-drivable: adicionar outro clube = só uma linha aqui.
+-- ─────────────────────────────────────────────
+insert into cosmetics (key, slot, title, description, price, rarity, season, payload, sort) values
+  ('frame_flamengo', 'avatar_frame', 'Moldura Flamengo',
+    'Pixel rubro-negro em listras. Mengão eternizado em pixel-art. Edição apex.',
+    500, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#e11d2a","#111111","#e11d2a","#111111"],"pixelPattern":"stripes","pixelAnim":"twinkle","res":18}', 20),
+  ('frame_corinthians', 'avatar_frame', 'Moldura Corinthians',
+    'Pixel preto e branco em listras. Timão em pixel-art. Edição apex.',
+    500, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#111111","#f5f5f5","#111111","#f5f5f5"],"pixelPattern":"stripes","pixelAnim":"twinkle","res":18}', 21),
+  ('frame_rpg', 'avatar_frame', 'Moldura d20',
+    'Dado de RPG cravado no topo, anel arcano ciclando cores em passos. Nat 20 garantido. Edição apex.',
+    650, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#7c3aed","#4c1d95","#a855f7","#312e81"],"pixelPattern":"angular","pixelAnim":"cycle","pixelTheme":"d20","res":18}', 22),
+  ('frame_yoga', 'avatar_frame', 'Moldura Zen',
+    'Lótus no topo e cintilância suave em paleta calma. Namastê em pixel. Edição apex.',
+    550, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#5eead4","#a78bfa","#f0abfc","#93c5fd"],"pixelPattern":"angular","pixelAnim":"twinkle","pixelTheme":"lotus","res":18}', 23),
+  ('frame_crossfit', 'avatar_frame', 'Moldura CrossFit',
+    'Kettlebell no topo e pixel correndo pelo anel em cores de box. WOD concluído. Edição apex.',
+    600, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#f97316","#fbbf24","#ef4444","#1e293b"],"pixelPattern":"angular","pixelAnim":"chase","pixelTheme":"kettlebell","res":18}', 24),
+  ('frame_chef', 'avatar_frame', 'Moldura Chef',
+    'Toque blanche no topo e chamas pixeladas correndo pela borda. Prato premiado. Edição apex.',
+    600, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#fde047","#f97316","#dc2626","#7c2d12"],"pixelPattern":"angular","pixelAnim":"chase","pixelTheme":"chef","res":18}', 25),
+  ('frame_torcedor', 'avatar_frame', 'Moldura Torcedor',
+    'Flâmula no topo e anel-arquibancada cintilando. Fanático por esporte. Edição apex.',
+    550, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#0ea5e9","#f8fafc","#22c55e","#f8fafc"],"pixelPattern":"stripes","pixelAnim":"twinkle","pixelTheme":"pennant","res":18}', 26),
+  ('frame_carnaval', 'avatar_frame', 'Moldura Carnaval',
+    'Bloco em pixel: confete, glitter e estrela no topo, anel multicolorido ciclando. Folia em pixel-art. Edição apex.',
+    750, 'lendario', null,
+    '{"style":"pixel","pixelPalette":["#f472b6","#fde047","#22d3ee","#a855f7","#34d399","#fb923c","#f43f5e"],"pixelPattern":"angular","pixelAnim":"cycle","pixelTheme":"samba","res":20}', 27)
+on conflict (key) do update set
+  slot = excluded.slot, title = excluded.title, description = excluded.description,
+  price = excluded.price, rarity = excluded.rarity, season = excluded.season,
+  payload = excluded.payload, sort = excluded.sort;
+
+-- ─────────────────────────────────────────────
 -- cosmetic_ledger — posse como ledger derivado (espelha powerup_ledger).
 -- qty(user, key) = sum(delta). Cosmético não é consumível: qty é 0 ou 1.
 -- ─────────────────────────────────────────────

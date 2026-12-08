@@ -62,3 +62,30 @@ body {
     cosmetic-frame-spin 8s linear infinite,
     cosmetic-frame-slide 3s linear infinite;
 }
+
+/* ─── Molduras PIXEL-ART (apex tier): efeitos por-célula ───
+   Aplicados a cada <rect> do anel; o delay por célula (calculado por ângulo/
+   índice em Avatar.tsx) faz o efeito varrer o anel mantendo o feel pixelado. */
+
+/* Chase: um pixel bem brilhante "corre" ao redor do anel. */
+@keyframes pixel-chase {
+  0%, 100% { filter: brightness(0.8); }
+  6%       { filter: brightness(2.4); }
+  14%      { filter: brightness(0.8); }
+}
+
+/* Twinkle: células piscam em tempos escalonados (cintilância). */
+@keyframes pixel-twinkle {
+  0%, 100% { filter: brightness(0.65); }
+  50%      { filter: brightness(1.7); }
+}
+
+/* Palette-cycle: hue em passos DUROS (steps) — sem slide suave, reforça o pixel. */
+@keyframes pixel-cycle {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}
+
+.pixel-anim-chase   { animation: pixel-chase 2.4s linear infinite; }
+.pixel-anim-twinkle { animation: pixel-twinkle 2s ease-in-out infinite; }
+.pixel-anim-cycle   { animation: pixel-cycle 4.8s steps(8, end) infinite; }
